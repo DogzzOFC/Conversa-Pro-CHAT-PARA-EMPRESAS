@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conversa Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">Conversa Pro</div>
+      <nav class="main-nav">
+        <a href="#access">Acesso</a>
+        <a href="#features">Recursos</a>
+        <a href="#preview">Preview</a>
+        <a href="#contact">Contato</a>
+      </nav>
+      <a class="btn btn-primary" href="#access">Gerar código</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Comunicação empresarial</span>
+          <h1>Converse com seu time em um ambiente rápido, seguro e elegante.</h1>
+          <p>
+            Plataforma de mensagens e chamadas projetada para equipes modernas que buscam clareza,
+            produtividade e um visual profissional impecável.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#preview">Ver demo</a>
+            <a class="btn btn-secondary" href="#features">Recursos</a>
+          </div>
+        </div>
+        <div class="hero-preview" id="preview">
+          <div class="chat-card">
+            <div class="chat-topbar">
+              <div class="chat-title">Sala de equipe</div>
+              <span class="status-pill online">Online</span>
+            </div>
+            <div class="chat-messages">
+              <div class="message incoming">
+                <span class="message-author">Aline</span>
+                <p>Bom dia, pessoal! Vamos revisar o projeto de lançamento?</p>
+              </div>
+              <div class="message outgoing">
+                <span class="message-author">Você</span>
+                <p>Sim! Já organizei os pontos principais para a reunião.</p>
+              </div>
+              <div class="message incoming">
+                <span class="message-author">Rafael</span>
+                <p>Ótimo, consigo compartilhar a agenda em 5 minutos.</p>
+              </div>
+            </div>
+            <div class="chat-input">
+              <input type="text" placeholder="Escreva uma mensagem..." />
+              <button>Enviar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="room-access" id="access">
+        <div class="section-intro">
+          <span class="eyebrow">Conexão</span>
+          <h2>Use um número de 7 dígitos para conversar em uma sala privada.</h2>
+          <p>Gere seu código ou entre no chat do dono do código para enviar mensagens em tempo real.</p>
+          <p class="server-note">Para o chat funcionar entre diferentes dispositivos, rode o backend Python com <code>python server.py</code> na pasta do projeto.</p>
+        </div>
+        <div class="access-top">
+          <label class="access-label">Seu nome
+            <input id="user-name" type="text" placeholder="Digite seu nome" />
+          </label>
+          <p class="server-note">O código é gerado instantaneamente para esta conta e permanece fixo.</p>
+        </div>
+        <div class="access-grid">
+          <div class="access-card">
+            <h3>Seu código</h3>
+            <p>Seu número fixo de 7 dígitos aparece assim que você digita seu nome.</p>
+            <button id="create-room" class="btn btn-primary">Ativar sala</button>
+            <p class="access-result">Código: <strong id="generated-code">-</strong></p>
+          </div>
+          <div class="access-card">
+            <h3>Entrar na sala</h3>
+            <p>Digite o código recebido para conectar no chat do dono do número.</p>
+            <input id="join-code" type="text" maxlength="7" placeholder="0000000" />
+            <button id="join-room" class="btn btn-secondary">Entrar na sala</button>
+            <p class="access-result" id="join-result"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-room hidden" id="chat-room">
+        <div class="section-intro">
+          <span class="eyebrow">Chat privado</span>
+          <h2>Conversa da sala <span id="room-code">0000000</span></h2>
+          <p id="room-owner-text">Use o chat abaixo para enviar mensagens.</p>
+        </div>
+        <div class="room-chat-card">
+          <div id="chat-messages" class="chat-messages"></div>
+          <div class="chat-input">
+            <input id="chat-input" type="text" placeholder="Escreva uma mensagem..." />
+            <button id="send-message" class="btn btn-primary">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="section-intro">
+          <span class="eyebrow">Recursos</span>
+          <h2>Ferramentas que tornam a colaboração mais fluida</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Chat em tempo real</h3>
+            <p>Mensagens instantâneas com resposta rápida e visual limpo para conversas fluidas.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Chamadas com qualidade</h3>
+            <p>Áudio e vídeo integrados em um painel confortável para reuniões e chamadas rápidas.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Design corporativo</h3>
+            <p>Uma interface sóbria e elegante que combina com ambientes profissionais.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Segurança e confiabilidade</h3>
+            <p>Perfeito para empresas que desejam comunicação segura sem perder a usabilidade.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="section-intro">
+          <span class="eyebrow">Contato</span>
+          <h2>Pronto para transformar sua comunicação?</h2>
+          <p>Preencha e envie sua mensagem. Nós retornamos rapidamente com uma proposta.</p>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <input type="text" name="name" placeholder="Seu nome" required />
+          <input type="email" name="email" placeholder="Seu e-mail" required />
+          <textarea name="message" rows="4" placeholder="Como podemos ajudar?" required></textarea>
+          <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+          <p class="form-response" id="form-response"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <h2>Comece hoje mesmo</h2>
+        <p>Fale conosco e implemente uma solução de comunicação profissional para sua equipe.</p>
+      </div>
+      <a class="btn btn-primary" href="mailto:contato@conversapro.com">Enviar mensagem</a>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
